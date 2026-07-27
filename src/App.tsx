@@ -1,57 +1,72 @@
-import { Toaster } from "sonner"
-import { TrendingUp } from "lucide-react"
-import { TradingForm } from "@/components/TradingForm"
+import { Toaster } from "sonner";
+import { TrendingUp } from "lucide-react";
+import { TradingForm } from "@/components/TradingForm";
 
 export default function App() {
   return (
-    <div className="min-h-screen">
-      {/* Brand bar */}
+    <div className="min-h-screen bg-background">
+      {/* Header */}
       <header className="border-b border-border/70">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+          <div className="flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
               <TrendingUp className="h-5 w-5" />
             </span>
-            <span className="font-serif text-2xl leading-none tracking-tight text-foreground">
-              KappyFX
-            </span>
+
+            <div>
+              <h1 className="font-serif text-2xl font-semibold tracking-tight">
+                KappyFX
+              </h1>
+              <p className="text-xs text-muted-foreground">
+                Professional Trading Journal
+              </p>
+            </div>
           </div>
-          <span className="hidden text-sm font-medium text-muted-foreground sm:block">
-            Trading Journal
+
+          <span className="hidden rounded-full bg-secondary px-3 py-1 text-sm font-medium text-secondary-foreground sm:block">
+            Google Sheets Sync
           </span>
         </div>
       </header>
 
+      {/* Main */}
       <main className="mx-auto flex max-w-[720px] flex-col px-4 py-10 sm:px-6 sm:py-14">
+
         {/* Hero */}
-        <div className="mb-8 text-center">
-          <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
-            <span className="h-1.5 w-1.5 rounded-full bg-success" />
-            Synced to Google Sheets
+        <section className="mb-8 text-center">
+          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1 text-xs font-medium text-muted-foreground">
+            <span className="h-2 w-2 rounded-full bg-green-500" />
+            Automatically synced to Google Sheets
           </p>
-          <h1 className="text-balance font-serif text-4xl leading-tight tracking-tight text-foreground sm:text-5xl">
-            Log your trade,
-            <br className="hidden sm:block" /> build your edge.
-          </h1>
-          <p className="mx-auto mt-3 max-w-md text-pretty text-sm leading-relaxed text-muted-foreground">
-            Record every entry, exit, and lesson. Hit save and it lands
-            straight in your KappyFX journal.
-          </p>
-        </div>
 
-        {/* Form card */}
-        <div className="rounded-2xl border border-border bg-card p-6 shadow-xl shadow-black/[0.04] sm:p-8">
+          <h2 className="text-balance font-serif text-4xl tracking-tight sm:text-5xl">
+            Every trading day
+            <br className="hidden sm:block" />
+            deserves to be recorded.
+          </h2>
+
+          <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground">
+            Log every trade, every breakeven, and even the days when you stayed
+            out because no valid setup appeared. Consistency builds discipline.
+          </p>
+        </section>
+
+        {/* Form */}
+        <section className="rounded-2xl border border-border bg-card p-6 shadow-xl shadow-black/5 sm:p-8">
           <TradingForm />
-        </div>
+        </section>
 
-        <p className="mt-5 text-center text-xs text-muted-foreground">
-          Fields marked with <span className="text-destructive">*</span> are required.
-          <span className="mx-1.5 text-border">•</span>
-          KappyFX Trading Journal
+        {/* Footer */}
+        <p className="mt-6 text-center text-xs text-muted-foreground">
+          Required fields are marked with{" "}
+          <span className="text-destructive">*</span>.
+          <span className="mx-2">•</span>
+          Record Wins, Losses, Breakeven & No Trade Days.
         </p>
+
       </main>
 
       <Toaster position="top-center" richColors />
     </div>
-  )
+  );
 }
